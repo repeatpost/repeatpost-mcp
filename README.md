@@ -349,15 +349,15 @@ Any client that supports remote MCP servers with OAuth sign-in can connect. Add 
 
 ## Agent skill
 
-The [`repeatpost-social-media-manager`](skills/repeatpost-social-media-manager/SKILL.md) skill teaches AI agents how to use these tools well. It covers finding the right channel, staying within each platform's limits, converting times to UTC, reporting only real results, and asking before anything that schedules, publishes or deletes.
+The [`repeatpost-social-media-manager`](skills/repeatpost-social-media-manager/SKILL.md) skill teaches AI agents how to use these tools well. It covers finding the right channel, staying within each platform's limits, converting times to UTC, reporting only real results, and asking before anything that schedules, publishes or deletes. It also says what tool calls send to RepeatPost, and it never asks for passwords or tokens.
 
 The skill folder has three parts, all installed together:
 
 | Part | Contents |
 |---|---|
-| [`SKILL.md`](skills/repeatpost-social-media-manager/SKILL.md) | The rules and workflows the agent follows |
-| [`references/`](skills/repeatpost-social-media-manager/references) | Details the agent opens only when needed: every tool with its permission, platform requirements, and the rules for graphics |
-| [`evals/`](skills/repeatpost-social-media-manager/evals/README.md) | Tests for whoever changes the skill: 8 behaviour scenarios and 20 checks of when the skill should load. Agents don't load them |
+| [`SKILL.md`](skills/repeatpost-social-media-manager/SKILL.md) | The rules and workflows the agent follows: connection, tools, workflows, errors, safety and confirmation, and data handling |
+| [`references/`](skills/repeatpost-social-media-manager/references) | Details the agent opens only when needed: a reference for every tool, worked examples of common requests, platform requirements, and the rules for graphics |
+| [`evals/`](skills/repeatpost-social-media-manager/evals/README.md) | Tests for whoever changes the skill: 11 behaviour scenarios and 20 checks of when the skill should load. Agents don't load them |
 
 Install it in Claude Code, Cursor, Codex, Cline and other agents that support [Agent Skills](https://agentskills.io). The skills CLI needs Node.js 22.20 or later:
 
