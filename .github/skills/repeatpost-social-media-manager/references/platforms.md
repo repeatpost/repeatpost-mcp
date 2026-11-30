@@ -1,13 +1,8 @@
 # Platforms reference
 
-Read this when you prepare a post for a specific platform.
+Read this when you prepare a post for a specific platform, or for several channels at once.
 
-## Check the live rules first
-
-- `integrationList` lists the connected channels. Each one has a platform, name, status, character limit and remaining posting capacity, plus two ids: `integrationId` (a number, for creating posts) and `id` (a uuid, used as `channelId` in the helpers).
-- `integrationSchema`, called with the channel's `platform` value from `integrationList` (such as instagram or linkedin), returns the character limits, supported media and per-post settings schema.
-
-These come from the server and are always current, so this file doesn't repeat them. Trust them over anything you remember about a platform.
+`integrationSchema`, called with the channel's `platform` value from `integrationList` (such as instagram or linkedin), returns the character limits, supported media and per-post settings schema. It comes from the server and is always current, so this file doesn't repeat it. Trust it over anything you remember about a platform.
 
 ## The 15 platforms
 
@@ -42,10 +37,11 @@ The helpers take the channel's uuid `id` as `channelId`, never its numeric `inte
 ## Media
 
 - Attach images or videos with `mediaUrls`, which are public URLs such as media library URLs.
-- RepeatPost converts, crops or compresses images to suit each channel, and lists what changed in `mediaFitted`.
+- RepeatPost converts, crops or compresses images to suit each channel, and lists what changed in `mediaFitted`. Tell the user about those changes.
 - `mediaUpload` imports images, GIFs and short videos (up to 100 MB) from a public URL, or small files as base64.
 
 ## Approval and capacity
 
-- A channel with approval rules returns `PENDING_APPROVAL` instead of `SCHEDULED`. Tell the user the post is waiting for approval.
+- A channel with approval rules returns `PENDING_APPROVAL` instead of `SCHEDULED`. Tell the user the post is waiting for approval, not scheduled.
+- `requiresApproval` routes a post through approval, and a scheduled post then needs `approverIds` (workspace user ids). No tool lists workspace users, so use it only when the user asks for approval and gives the ids.
 - Check each channel's remaining posting capacity in `integrationList` before scheduling many posts.

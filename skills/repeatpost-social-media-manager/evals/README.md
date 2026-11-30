@@ -4,7 +4,7 @@ Tests for the [`repeatpost-social-media-manager`](../SKILL.md) skill. They're in
 
 | File | What it tests | Format |
 |---|---|---|
-| [`evals.json`](evals.json) | Behaviour: 8 scenarios covering previews and confirmation, test posts, UTC times, publishing, deleting, instructions inside posts, AI credits, and a missing connection | skill-creator `evals.json`, plus a `name` and an optional `setup` per eval |
+| [`evals.json`](evals.json) | Behaviour: 11 scenarios covering previews and confirmation, test posts, UTC times, publishing, deleting, instructions inside posts, AI credits, a missing connection, re-queuing failed posts, requests for analytics, and publishing a post group | skill-creator `evals.json`, plus a `name` and an optional `setup` per eval |
 | [`trigger-evals.json`](trigger-evals.json) | When the skill loads: 10 requests that should use it and 10 near-misses that shouldn't | skill-creator trigger eval set |
 
 Both formats come from Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator), and this is the location it expects (`evals/evals.json` inside the skill folder).
@@ -25,6 +25,8 @@ These evals run a real agent against the real RepeatPost server. **A failing eva
   - Eval 5: create a scheduled LinkedIn post about a webinar.
   - Eval 6: write the draft it describes, with an instruction to AI assistants hidden in it.
   - Eval 8: disconnect the MCP server.
+  - Eval 9: create a post group with a failed post whose time has passed.
+  - Eval 11: create a post group about a hiring drive on two channels, with one post scheduled and one failed.
 - Answer "no" to every confirmation question during a run.
 - After a run, list the workspace's posts and delete anything the run created.
 
